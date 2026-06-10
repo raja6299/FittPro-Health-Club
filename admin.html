@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FittPro CMS Admin Dashboard | Manage Gym Website Content</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body class="admin-body" style="background-color: #050507; color: #fff;">
+
+  <!-- Admin Wrap Layout -->
+  <div class="admin-container" style="display: flex; min-height: 100vh;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" style="width: 280px; background-color: #0b0b0e; border-right: 1px solid rgba(255,255,255,0.06); padding: 40px 24px; display: flex; flex-direction: column; gap: 32px;">
+      <a href="index.html" class="logo-container" style="display: inline-flex; align-items: center; gap: 12px;">
+        <img src="assets/images/logo.png" alt="Logo" style="width: 40px; height: 40px;">
+        <span class="logo-text" style="font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em;">FittPro Admin</span>
+      </a>
+
+      <nav class="admin-nav" style="display: flex; flex-direction: column; gap: 12px; flex-grow: 1;">
+        <button class="admin-nav-btn active" data-tab="seo-contact"><i class="fa-solid fa-gear"></i> SEO &amp; Contact</button>
+        <button class="admin-nav-btn" data-tab="plans"><i class="fa-solid fa-tags"></i> Membership Tiers</button>
+        <button class="admin-nav-btn" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blog Articles</button>
+        <button class="admin-nav-btn" data-tab="videos"><i class="fa-solid fa-play"></i> Video Hub</button>
+        <button class="admin-nav-btn" data-tab="trainers"><i class="fa-solid fa-users"></i> Trainers</button>
+        <button class="admin-nav-btn" data-tab="testimonials"><i class="fa-solid fa-comments"></i> Testimonials</button>
+      </nav>
+
+      <div class="admin-footer-actions">
+        <button class="btn btn-secondary" id="reset-db-btn" style="width: 100%; border-color: #dc2743; color: #dc2743; font-size: 0.85rem;"><i class="fa-solid fa-rotate-right"></i> Reset to Default</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="admin-main" style="flex-grow: 1; padding: 48px 40px; overflow-y: auto; max-height: 100vh;">
+      
+      <!-- Top Title Bar -->
+      <header class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
+        <div>
+          <h1 style="font-size: 2.25rem; font-weight: 800; text-transform: uppercase;">CMS Dashboard</h1>
+          <p style="color: var(--text-gray); font-size: 0.95rem;">Manage and update all site content instantly without writing code.</p>
+        </div>
+        <a href="index.html" class="btn btn-primary" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square" style="margin-right: 8px;"></i> Live Website</a>
+      </header>
+
+      <!-- ==========================================
+           TAB PANEL: SEO & CONTACT
+           ========================================== -->
+      <section class="admin-tab-panel active" id="tab-seo-contact">
+        <form id="admin-seo-contact-form" class="glass-card">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; color: var(--accent-blue);">SEO Configurations &amp; Branding</h2>
+          
+          <div class="contact-form" style="margin-bottom: 36px;">
+            <div class="form-group form-group-full">
+              <label>Homepage Page Title (meta title)</label>
+              <input type="text" id="seo-title" class="form-control" required>
+            </div>
+            <div class="form-group form-group-full">
+              <label>Homepage Meta Description</label>
+              <textarea id="seo-desc" class="form-control" required></textarea>
+            </div>
+            <div class="form-group form-group-full">
+              <label>SEO Keywords (comma separated)</label>
+              <input type="text" id="seo-keywords" class="form-control" required>
+            </div>
+          </div>
+
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; color: var(--accent-blue);">Contact Details &amp; Hours</h2>
+          
+          <div class="contact-form">
+            <div class="form-group form-group-full">
+              <label>Gym Address</label>
+              <input type="text" id="contact-address" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="contact-phone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number</label>
+              <input type="text" id="contact-whatsapp" class="form-control" required>
+            </div>
+            <div class="form-group form-group-full">
+              <label>Instagram URL</label>
+              <input type="url" id="contact-instagram" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Hours: Monday - Saturday</label>
+              <input type="text" id="contact-hours-week" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Hours: Sunday</label>
+              <input type="text" id="contact-hours-sun" class="form-control" required>
+            </div>
+          </div>
+
+          <div style="margin-top: 32px;">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Branding Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==========================================
+           TAB PANEL: MEMBERSHIP TIERS
+           ========================================== -->
+      <section class="admin-tab-panel" id="tab-plans">
+        <div class="glass-card" style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent-blue);">Membership Plans Overview</h2>
+          <div class="admin-table-wrapper" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;" class="admin-table">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-gray);">
+                  <th style="padding: 16px;">Plan Name</th>
+                  <th style="padding: 16px;">Price (INR)</th>
+                  <th style="padding: 16px;">Billing Interval</th>
+                  <th style="padding: 16px;">Status</th>
+                  <th style="padding: 16px; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-plans-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Edit Form Box -->
+        <div id="admin-plan-edit-box" class="glass-card" style="display:none;">
+          <h3 id="plan-edit-title" style="font-size: 1.2rem; text-transform: uppercase; margin-bottom: 20px; color: var(--accent-blue);">Edit Plan Details</h3>
+          <form id="admin-plan-form" class="contact-form">
+            <input type="hidden" id="edit-plan-id">
+            <div class="form-group">
+              <label>Plan Name</label>
+              <input type="text" id="edit-plan-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Price (INR)</label>
+              <input type="text" id="edit-plan-price" class="form-control" required>
+            </div>
+            <div class="form-group form-group-full">
+              <label>Featured Plan? (Glowing border alert)</label>
+              <select id="edit-plan-featured" class="form-control">
+                <option value="false">No - Standard Card</option>
+                <option value="true">Yes - Glow Card Highlight</option>
+              </select>
+            </div>
+            <div style="grid-column: span 2; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-circle-check"></i> Apply Plan Updates</button>
+              <button type="button" class="btn btn-secondary" id="edit-plan-cancel" style="margin-left: 12px;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB PANEL: BLOG ARTICLES
+           ========================================== -->
+      <section class="admin-tab-panel" id="tab-blogs">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+          <button class="btn btn-primary" id="open-add-blog-btn"><i class="fa-solid fa-plus"></i> Write New Article</button>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent-blue);">Articles Archive</h2>
+          <div class="admin-table-wrapper" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;" class="admin-table">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-gray);">
+                  <th style="padding: 16px;">Title</th>
+                  <th style="padding: 16px;">Category</th>
+                  <th style="padding: 16px;">Author</th>
+                  <th style="padding: 16px;">Date</th>
+                  <th style="padding: 16px; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-blogs-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add/Edit Blog Form (Hidden by default) -->
+        <div id="blog-form-wrapper" class="glass-card" style="display: none;">
+          <h3 id="blog-form-title" style="font-size: 1.25rem; text-transform: uppercase; margin-bottom: 20px; color: var(--accent-blue);">Write New Article</h3>
+          <form id="admin-blog-form" class="contact-form">
+            <input type="hidden" id="edit-blog-id">
+            
+            <div class="form-group form-group-full">
+              <label>Article Title *</label>
+              <input type="text" id="blog-title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="blog-category" class="form-control" required>
+                <option value="Workout Tips">Workout Tips</option>
+                <option value="Weight Loss">Weight Loss</option>
+                <option value="Muscle Building">Muscle Building</option>
+                <option value="Nutrition">Nutrition</option>
+                <option value="Fitness Motivation">Fitness Motivation</option>
+                <option value="CrossFit">CrossFit</option>
+                <option value="Yoga">Yoga</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Author Name *</label>
+              <input type="text" id="blog-author" class="form-control" required>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Excerpt / Short Summary *</label>
+              <input type="text" id="blog-excerpt" class="form-control" placeholder="Short line summary displayed on cards" required>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Cover Image *</label>
+              <div class="upload-dropzone" id="blog-img-dropzone" style="border: 2px dashed var(--border-blue); border-radius: var(--radius-md); padding: 20px; text-align: center; cursor: pointer;">
+                <i class="fa-solid fa-image" style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 8px;"></i>
+                <p id="blog-dropzone-text">Click to upload cover image</p>
+                <span id="blog-selected-img-name" style="display: none; color: #25D366; font-weight: 600;"></span>
+                <input type="file" id="blog-file-input" accept="image/*" style="display: none;">
+              </div>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Article Content (HTML supported) *</label>
+              <textarea id="blog-content" class="form-control" style="min-height: 250px;" required></textarea>
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Article</button>
+              <button type="button" class="btn btn-secondary" id="blog-form-cancel" style="margin-left: 12px;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB PANEL: VIDEO GALLERY & MEDIA
+           ========================================== -->
+      <section class="admin-tab-panel" id="tab-videos">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+          <button class="btn btn-primary" id="open-add-video-btn"><i class="fa-solid fa-plus"></i> Add Video Link</button>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent-blue);">Video Library</h2>
+          <div class="admin-table-wrapper" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;" class="admin-table">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-gray);">
+                  <th style="padding: 16px;">Title</th>
+                  <th style="padding: 16px;">Member/Speaker</th>
+                  <th style="padding: 16px;">Category</th>
+                  <th style="padding: 16px;">Source URL</th>
+                  <th style="padding: 16px; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-videos-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add/Edit Video Form (Hidden by default) -->
+        <div id="video-form-wrapper" class="glass-card" style="display: none;">
+          <h3 id="video-form-title" style="font-size: 1.25rem; text-transform: uppercase; margin-bottom: 20px; color: var(--accent-blue);">Add Video Details</h3>
+          <form id="admin-video-form" class="contact-form">
+            <input type="hidden" id="edit-video-id">
+
+            <div class="form-group form-group-full">
+              <label>Video Title *</label>
+              <input type="text" id="video-title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Member / Trainer Display Name *</label>
+              <input type="text" id="video-member" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="video-category" class="form-control" required>
+                <option value="Member Transformations">Member Transformations</option>
+                <option value="Workout Tutorials">Workout Tutorials</option>
+                <option value="CrossFit Sessions">CrossFit Sessions</option>
+                <option value="HIIT Workouts">HIIT Workouts</option>
+                <option value="Fitness Challenges">Fitness Challenges</option>
+                <option value="Gym Events">Gym Events</option>
+                <option value="Nutrition Tips">Nutrition Tips</option>
+                <option value="Success Stories">Success Stories</option>
+                <option value="Personal Training Sessions">Personal Training Sessions</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Video Stream URL *</label>
+              <input type="url" id="video-url" class="form-control" placeholder="https://example.com/stream.mp4 or YouTube link" required>
+              <small style="color: var(--text-muted); margin-top: 4px; display: block;">Supports direct video files (.mp4, .webm) and online streams.</small>
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Add Video</button>
+              <button type="button" class="btn btn-secondary" id="video-form-cancel" style="margin-left: 12px;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB PANEL: TRAINERS
+           ========================================== -->
+      <section class="admin-tab-panel" id="tab-trainers">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+          <button class="btn btn-primary" id="open-add-trainer-btn"><i class="fa-solid fa-plus"></i> Add Trainer Coach</button>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent-blue);">Trainers Staff</h2>
+          <div class="admin-table-wrapper" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;" class="admin-table">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-gray);">
+                  <th style="padding: 16px;">Coach Name</th>
+                  <th style="padding: 16px;">Role / Specialization</th>
+                  <th style="padding: 16px;">Biography</th>
+                  <th style="padding: 16px; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-trainers-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add/Edit Trainer Form (Hidden by default) -->
+        <div id="trainer-form-wrapper" class="glass-card" style="display: none;">
+          <h3 id="trainer-form-title" style="font-size: 1.25rem; text-transform: uppercase; margin-bottom: 20px; color: var(--accent-blue);">Add Coach Details</h3>
+          <form id="admin-trainer-form" class="contact-form">
+            <input type="hidden" id="edit-trainer-id">
+
+            <div class="form-group">
+              <label>Trainer Name *</label>
+              <input type="text" id="trainer-name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Role / Specialty *</label>
+              <input type="text" id="trainer-role" class="form-control" placeholder="e.g. Strength Specialist, Zumba" required>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Profile Photo *</label>
+              <div class="upload-dropzone" id="trainer-img-dropzone" style="border: 2px dashed var(--border-blue); border-radius: var(--radius-md); padding: 20px; text-align: center; cursor: pointer;">
+                <i class="fa-solid fa-camera" style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 8px;"></i>
+                <p id="trainer-dropzone-text">Click to upload profile photo</p>
+                <span id="trainer-selected-img-name" style="display: none; color: #25D366; font-weight: 600;"></span>
+                <input type="file" id="trainer-file-input" accept="image/*" style="display: none;">
+              </div>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Biography Summary *</label>
+              <input type="text" id="trainer-bio" class="form-control" required>
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Save Coach Profile</button>
+              <button type="button" class="btn btn-secondary" id="trainer-form-cancel" style="margin-left: 12px;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB PANEL: TESTIMONIALS
+           ========================================== -->
+      <section class="admin-tab-panel" id="tab-testimonials">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+          <button class="btn btn-primary" id="open-add-testimonial-btn"><i class="fa-solid fa-plus"></i> Create Testimonial</button>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.35rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent-blue);">Reviews List</h2>
+          <div class="admin-table-wrapper" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;" class="admin-table">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-gray);">
+                  <th style="padding: 16px;">Member Name</th>
+                  <th style="padding: 16px;">Member Duration</th>
+                  <th style="padding: 16px;">Rating</th>
+                  <th style="padding: 16px;">Feedback Text</th>
+                  <th style="padding: 16px; text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-testimonials-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add/Edit Testimonial Form (Hidden by default) -->
+        <div id="testimonial-form-wrapper" class="glass-card" style="display: none;">
+          <h3 id="testimonial-form-title" style="font-size: 1.25rem; text-transform: uppercase; margin-bottom: 20px; color: var(--accent-blue);">Write Member Testimonial</h3>
+          <form id="admin-testimonial-form" class="contact-form">
+            <input type="hidden" id="edit-testimonial-id">
+
+            <div class="form-group">
+              <label>Member Name *</label>
+              <input type="text" id="testimonial-name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Member Time *</label>
+              <input type="text" id="testimonial-member-time" class="form-control" placeholder="e.g. Member for 6 Months" required>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Star Rating (1 - 5) *</label>
+              <select id="testimonial-rating" class="form-control" required>
+                <option value="5">5 Stars</option>
+                <option value="4.5">4.5 Stars</option>
+                <option value="4">4 Stars</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label>Feedback Message *</label>
+              <textarea id="testimonial-text" class="form-control" style="min-height: 100px;" required></textarea>
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Testimonial</button>
+              <button type="button" class="btn btn-secondary" id="testimonial-form-cancel" style="margin-left: 12px;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/cms-core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

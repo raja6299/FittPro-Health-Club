@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memberships &amp; Plans | FittPro Health Club, Bettiah</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="section" style="background: linear-gradient(180deg, rgba(5,5,7,0.7) 0%, rgba(5,5,7,0.95) 100%), url('assets/images/gym-floor-active.png') center/cover; padding-top: 150px; padding-bottom: 80px; text-align: center;">
+    <div class="container">
+      <span class="section-subtitle">Gym Tiers</span>
+      <h1 class="section-title title-glow" style="margin-bottom: 16px;">Membership Pricing</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-gray);">Select the training access level that matches your scheduling and fitness targets. No hidden fees.</p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards Grid -->
+  <section class="section reveal">
+    <div class="container">
+      <div class="pricing-grid" id="pricing-page-grid">
+        <!-- Rendered dynamically from LocalStorage via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix Section -->
+  <section class="section reveal" style="background-color: var(--bg-deep);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Features Audit</span>
+        <h2 class="section-title title-glow">Tiers Comparison</h2>
+      </div>
+
+      <div class="glass-card" style="padding: 0; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 650px;" class="admin-table">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--text-gray);">
+              <th style="padding: 24px;">FITNESS BENEFITS</th>
+              <th style="padding: 24px; text-align: center;">BASIC</th>
+              <th style="padding: 24px; text-align: center; color: var(--accent-blue);">PREMIUM</th>
+              <th style="padding: 24px; text-align: center;">STANDARD</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-comparison-rows">
+            <!-- Rendered dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/cms-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Hub &amp; Media Center | FittPro Health Club, Bettiah</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="section" style="background: linear-gradient(180deg, rgba(5,5,7,0.7) 0%, rgba(5,5,7,0.95) 100%), url('assets/images/gym-floor-active.png') center/cover; padding-top: 150px; padding-bottom: 80px; text-align: center;">
+    <div class="container">
+      <span class="section-subtitle">Video Hub</span>
+      <h1 class="section-title title-glow" style="margin-bottom: 16px;">Experience FittPro In Action</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-gray);">Watch coaching tutorials, high-intensity workouts, member transformation clips, and local community events.</p>
+    </div>
+  </section>
+
+  <!-- Video filter workspace -->
+  <section id="videos-wrapper" class="section reveal" style="padding-top: 60px;">
+    <div class="container">
+      
+      <!-- Video Filter controls -->
+      <div class="media-filter-bar">
+        <div class="search-input-group">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="video-search-input" class="form-control" placeholder="Search workout videos...">
+        </div>
+        <div class="select-arrow">
+          <select id="video-category-select" class="form-control">
+            <option value="all">All Categories</option>
+            <option value="Member Transformations">Transformations</option>
+            <option value="Workout Tutorials">Coaching Tutorials</option>
+            <option value="CrossFit Sessions">CrossFit Sessions</option>
+            <option value="HIIT Workouts">HIIT Workouts</option>
+            <option value="Fitness Challenges">Fitness Challenges</option>
+            <option value="Gym Events">Gym Events</option>
+            <option value="Nutrition Tips">Nutrition Tips</option>
+            <option value="Success Stories">Success Stories</option>
+            <option value="Personal Training Sessions">Personal Training</option>
+          </select>
+        </div>
+        <div class="select-arrow">
+          <select id="video-sort-select" class="form-control">
+            <option value="newest">Newest First</option>
+            <option value="views">Most Viewed</option>
+            <option value="alphabetical">A - Z Title</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Video grid - populated dynamically -->
+      <div class="reels-grid" id="video-gallery-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Pagination bar controls -->
+      <div class="testimonials-controls" id="video-pagination-bar" style="margin-top: 60px;">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Video player modal -->
+  <div class="lightbox" id="video-lightbox">
+    <div class="lightbox-close" id="video-lightbox-close">&times;</div>
+    <div class="lightbox-content reel-player-content" style="max-width: 450px; width: 90%;">
+      <video id="lightbox-video" src="" controls loop autoplay playsinline class="reel-video-element" style="width: 100%; height: 70vh; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--border-blue); box-shadow: var(--shadow-neon);"></video>
+      <h3 class="lightbox-caption" id="video-lightbox-caption" style="margin-top: 16px; text-align: center;">Video Title</h3>
+      <p class="lightbox-category" id="video-lightbox-category" style="color: var(--accent-blue); text-align: center; text-transform: uppercase; font-weight: 700; font-size: 0.8rem; margin-top: 4px;"></p>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/cms-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

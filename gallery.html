@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery | FittPro Health Club, Bettiah</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="section" style="background: linear-gradient(180deg, rgba(5,5,7,0.7) 0%, rgba(5,5,7,0.95) 100%), url('assets/images/strength-zone-vertical.png') center/cover; padding-top: 150px; padding-bottom: 80px; text-align: center;">
+    <div class="container">
+      <span class="section-subtitle">Visual Tour</span>
+      <h1 class="section-title title-glow" style="margin-bottom: 16px;">Photo Gallery</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-gray);">Browse high-resolution photographs of our strength zones, cardio floor, CrossFit cage, and client training transformations.</p>
+    </div>
+  </section>
+
+  <!-- Masonry Gallery -->
+  <section class="section reveal">
+    <div class="container">
+      
+      <!-- Category filters -->
+      <div class="gallery-filters" id="gallery-page-filters">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="interior">Gym Interior</button>
+        <button class="filter-btn" data-filter="equipment">Equipment</button>
+        <button class="filter-btn" data-filter="workout">Workout Sessions</button>
+        <button class="filter-btn" data-filter="cardio">Cardio Zone</button>
+        <button class="filter-btn" data-filter="crossfit">CrossFit</button>
+      </div>
+
+      <!-- Masonry Grid - Dynamically populated -->
+      <div class="gallery-grid" id="gallery-masonry">
+        <!-- Rendered via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox Overlay Modal -->
+  <div class="lightbox" id="lightbox-modal">
+    <div class="lightbox-close" id="lightbox-close-btn">&times;</div>
+    <div class="lightbox-btn lightbox-prev" id="lightbox-prev-btn"><i class="fa-solid fa-chevron-left"></i></div>
+    <div class="lightbox-btn lightbox-next" id="lightbox-next-btn"><i class="fa-solid fa-chevron-right"></i></div>
+    
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightbox-main-img">
+      <h3 class="lightbox-caption" id="lightbox-main-caption">Caption</h3>
+      <p class="lightbox-category" id="lightbox-main-category">Category</p>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/cms-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

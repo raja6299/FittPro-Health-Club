@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Get in Touch with FittPro Health Club, Bettiah</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="section" style="background: linear-gradient(180deg, rgba(5,5,7,0.7) 0%, rgba(5,5,7,0.95) 100%), url('assets/images/gym-floor.png') center/cover; padding-top: 150px; padding-bottom: 80px; text-align: center;">
+    <div class="container">
+      <span class="section-subtitle">Reach Us</span>
+      <h1 class="section-title title-glow" style="margin-bottom: 16px;">Contact FittPro Health Club</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-gray);">Ready to start your fitness journey? Visit our club, give us a call, or submit an inquiry form below.</p>
+    </div>
+  </section>
+
+  <!-- Contact Panel Section -->
+  <section id="contact-form-wrapper" class="section reveal">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Details -->
+        <div class="contact-info-block">
+          <h3>FittPro Club Details</h3>
+          <p style="margin-bottom: 32px;">Drop in for a facility walk-through and meet our certified training team. We are conveniently located in the commercial heart of Bettiah.</p>
+          
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-detail-text">
+                <h4>Club Address</h4>
+                <p id="contact-address-text">3rd Floor, Above City Life Mall,<br>Supriya Cinema Road, Bettiah, Bihar 845438</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-detail-text">
+                <h4>Direct Call / WhatsApp</h4>
+                <p id="contact-phone-text">+91 8271208724</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="contact-detail-text">
+                <h4>Business Hours</h4>
+                <p id="contact-hours-text">Mon - Sat: 05:00 AM - 10:00 PM<br>Sun: 06:00 AM - 12:00 PM (Noon)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-social-ctas">
+            <a href="https://wa.me/918271208724?text=Hi%20FittPro,%20I'm%20interested%20in%20a%20membership!" target="_blank" rel="noopener" class="btn whatsapp-btn" id="contact-whatsapp-link">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <a href="https://www.instagram.com/fittpro_healthclub/" target="_blank" rel="noopener" class="btn instagram-btn" id="contact-instagram-link">
+              <i class="fa-brands fa-instagram"></i> Follow on Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Glass Form -->
+        <div class="contact-form-panel glass-card">
+          <form id="fitness-inquiry-form" class="contact-form">
+            <div class="form-group">
+              <label for="form-name">Your Name *</label>
+              <input type="text" id="form-name" class="form-control" placeholder="Enter name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-phone">Phone Number *</label>
+              <input type="tel" id="form-phone" class="form-control" placeholder="10-digit number" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="form-email">Email Address</label>
+              <input type="email" id="form-email" class="form-control" placeholder="Enter email address">
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="form-service">Program of Interest</label>
+              <div class="select-arrow">
+                <select id="form-service" class="form-control">
+                  <option value="General Strength Access">General Gym &amp; Weight Training</option>
+                  <option value="Personal Coaching">1-on-1 Personal Training</option>
+                  <option value="CrossFit / HIIT">CrossFit &amp; HIIT Classes</option>
+                  <option value="Zumba / Aerobics">Zumba / Group Aerobics</option>
+                  <option value="Yoga Classes">Yoga &amp; Flexibility</option>
+                  <option value="Nutrition consulting">Nutrition &amp; Diet Consulting</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="form-message">Tell Us About Your Goals</label>
+              <textarea id="form-message" class="form-control" placeholder="Write message here..."></textarea>
+            </div>
+
+            <div class="form-group form-group-full" style="margin-top: 10px;">
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">Send Inquiry Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="map-wrapper" style="margin-top: 60px;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3550.0465223068944!2d84.5005886762391!3d26.799793164077874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3993b58df8a28723%3A0xe54fb7bb87cebe!2sFittPro%20Health%20Club!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+          class="map-iframe" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="FittPro Health Club Location, Bettiah">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/cms-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
